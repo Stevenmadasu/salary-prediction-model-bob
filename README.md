@@ -30,4 +30,4 @@ print(f"Predicted salary: ${prediction[0]:,.2f}")
 ```
 
 ### Author
-Bob
+Steven Madasu
