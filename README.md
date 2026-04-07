@@ -1,31 +1,33 @@
-# 3300 - Salary Prediction Model
+# Salary Prediction Model
 
-![Python badge](https://img.shields.io/static/v1?message=python&logo=python&labelColor=5c5c5c&color=3776AB&logoColor=white&label=%20&style=for-the-badge)
+## BAIS:3300 - Digital Product Development
 
-This application uses an interactive Python notebook to import [2022 Kaggle Machine Learning & Data Science Survey](https://www.kaggle.com/c/kaggle-survey-2022/data) data, clean the data, build a random forest regression model, test the model, and export the model to a file.
+This repository contains a machine learning model that predicts salaries based on survey data from the 2022 Kaggle survey.
 
-I am not a machine learning person. There were some liberties taken with the data for the purposes of teaching. For example, the salaries were randomly generated between the categorical low and high values for each row. The model has not been tuned.
+### Features
+- Random Forest Regression model trained on cleaned Kaggle survey data
+- Label-encoded categorical features (age, gender, country, highest degree, coding experience, current title, company size)
+- Exported model as `salary_predict_model.pkl` for use in Flask API
 
-The idea for this project came from [Predicting Year of Marriage - End to End Machine Learning Deployment with FLASK and AWS -PART 1](https://www.youtube.com/watch?v=sm5xeKal72I). I adapted to a data science salary prediction model and Microsoft Azure for purposes of teaching.
+### Files
+- `salary_prediction.ipynb` - Jupyter notebook with full data cleaning, encoding, training, and testing pipeline
+- `train_model.py` - Standalone Python script to reproduce the model training
+- `salary_predict_model.pkl` - Trained Random Forest model
+- `2022_kaggle_survey_results_public.csv` - Source dataset
+- `notes.txt` - Label encoding mappings
+- `requirements.txt` - Python dependencies
 
-### To Run This Application
+### Usage
+```python
+import joblib
+import pandas as pd
 
----
+model = joblib.load('salary_predict_model.pkl')
+input_data = pd.DataFrame([[7, 0, 55, 3, 4, 13, 2]],
+    columns=["age", "gender", "country", "highest_deg", "code_experience", "current_title", "company_size"])
+prediction = model.predict(input_data)
+print(f"Predicted salary: ${prediction[0]:,.2f}")
+```
 
-1. Clone this repository to local computer
-
-2. Create a new virtual environment
-
-   - Windows: `python -m venv ./venv`
-   - Mac: `python3 -m venv ./venv`
-
-3. Activate the new virtual environment
-
-   - Windows: `.\venv\Scripts\activate`
-   - Mac: `source ./venv/bin/activate`
-
-4. Install the dependencies `pip install -r requirements.txt`
-
-5. If necessary, add the Visual Studio Code extension for Jupiter Notebooks.
-
-6. Run the interactive Python notebook file (salary_prediction.ipynb)
+### Author
+Bob
